@@ -1,5 +1,8 @@
 import { CameraView, useCameraPermissions } from "expo-camera";
+<<<<<<< HEAD
 import { manipulateAsync, SaveFormat } from "expo-image-manipulator";
+=======
+>>>>>>> 5087ef444de9ea1eded80029844f402db92cd4fc
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useRef, useState } from "react";
 import {
