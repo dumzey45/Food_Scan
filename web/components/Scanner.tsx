@@ -4,6 +4,7 @@ import { predict, type Prediction } from "@/lib/api";
 import { prepareImage, type Prepared } from "@/lib/image";
 import { loadHistory, saveHistory, type HistoryItem } from "@/lib/history";
 import ResultCard from "./ResultCard";
+import Insights from "./Insights";
 import Tutorial from "./Tutorial";
 import History from "./History";
 
@@ -97,7 +98,10 @@ export default function Scanner() {
       </header>
 
       {phase === "result" && prediction ? (
-        <ResultCard prediction={prediction} preview={preview} onClose={again} />
+        <>
+          <ResultCard prediction={prediction} preview={preview} onClose={again} />
+          <Insights prediction={prediction} />
+        </>
       ) : (
         <>
           <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-neutral-900">

@@ -6,6 +6,8 @@ export type Prediction = {
   confidence: number;
   pRotten?: number;
   modelVersion?: string;
+  /** Detected fruit type, when the backend has a fruit model and is confident (otherwise null/absent). */
+  fruit?: { name: string; confidence: number } | null;
 };
 
 const RETRY_STATUS = new Set([502, 503, 504]);
@@ -16,7 +18,9 @@ function parse(data: unknown): Prediction {
   if (!d || (d.label !== "Fresh" && d.label !== "Rotten") || typeof d.confidence !== "number") {
     throw new Error("Unexpected response from the server");
   }
-  return { label: d.label, confidence: d.confidence, pRotten: d.pRotten, modelVersion: d.modelVersion };
+  const f = d.fruit;
+  const fruit = f && typeof f.name === "string" && typeof f.confidence === "number" ? { name: f.name, confidence: f.confidence } : null;
+  return { label: d.label, confidence: d.confidence, pRotten: d.pRotten, modelVersion: d.modelVersion, fruit };
 }
 
 /** Sends a JPEG to the backend. Retries while a free-tier server is waking up (502/503/504 or network failure). */

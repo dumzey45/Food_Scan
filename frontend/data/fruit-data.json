@@ -1,0 +1,315 @@
+{
+ "meta": {
+  "nutrition_basis": "per 100 g raw edible portion",
+  "nutrition_source": "USDA FoodData Central, SR Legacy (public domain/CC0), as packaged in tempo-food-db (CC BY 4.0, https://tempolife.app)",
+  "storage_source": "USDA FSIS FoodKeeper data (CC0). Durations are from date of purchase unless a tip says otherwise.",
+  "vitamins_included": false,
+  "attribution": "Food nutrition data from TempoLife (tempolife.app), CC-BY-4.0; underlying data USDA FoodData Central (public domain). Storage data: USDA FSIS FoodKeeper (CC0)."
+ },
+ "fruits": {
+  "apple": {
+   "label": "Apple",
+   "nutrition": {
+    "usda_description": "Apples, raw, with skin",
+    "kcal": 52.0,
+    "fiber_g": 2.4,
+    "sugar_g": 10.4,
+    "vitamins": []
+   },
+   "storage": {
+    "foodkeeper_item": "Apples",
+    "room": {
+     "unit": "weeks",
+     "min": 3,
+     "max": 3,
+     "until_ripe": false
+    },
+    "fridge": {
+     "unit": "weeks",
+     "min": 4,
+     "max": 6,
+     "until_ripe": false
+    }
+   }
+  },
+  "banana": {
+   "label": "Banana",
+   "nutrition": {
+    "usda_description": "Bananas, raw",
+    "kcal": 89.0,
+    "fiber_g": 2.6,
+    "sugar_g": 12.2,
+    "vitamins": []
+   },
+   "storage": {
+    "foodkeeper_item": "Bananas",
+    "room": {
+     "unit": null,
+     "min": null,
+     "max": null,
+     "until_ripe": true,
+     "tip": "Ripe is when this item is tender, fully developed and ready to eat."
+    },
+    "fridge": {
+     "unit": "days",
+     "min": 3,
+     "max": 3,
+     "until_ripe": false,
+     "tip": "Timeline for refrigerator applies to ripe fruit; skin will blacken."
+    }
+   }
+  },
+  "orange": {
+   "label": "Orange",
+   "nutrition": {
+    "usda_description": "Oranges, raw",
+    "kcal": 47.0,
+    "fiber_g": 2.4,
+    "sugar_g": 9.4,
+    "vitamins": []
+   },
+   "storage": {
+    "foodkeeper_item": "Citrus fruit",
+    "room": {
+     "unit": "days",
+     "min": 10,
+     "max": 10,
+     "until_ripe": false
+    },
+    "fridge": {
+     "unit": "days",
+     "min": 10,
+     "max": 21,
+     "until_ripe": false
+    }
+   }
+  },
+  "mango": {
+   "label": "Mango",
+   "nutrition": {
+    "usda_description": "Mangos, raw",
+    "kcal": 60.0,
+    "fiber_g": 1.6,
+    "sugar_g": 13.7,
+    "vitamins": []
+   },
+   "storage": {
+    "foodkeeper_item": "Papaya, mango, feijoa, passionfruit, casaha melon",
+    "room": {
+     "unit": "days",
+     "min": 3,
+     "max": 5,
+     "until_ripe": false
+    },
+    "fridge": {
+     "unit": "weeks",
+     "min": 1,
+     "max": 1,
+     "until_ripe": false
+    }
+   }
+  },
+  "grape": {
+   "label": "Grape",
+   "nutrition": {
+    "usda_description": "Grapes, red or green (European type, such as Thompson seedless), raw",
+    "kcal": 69.0,
+    "fiber_g": 0.9,
+    "sugar_g": 15.5,
+    "vitamins": []
+   },
+   "storage": {
+    "foodkeeper_item": "Grapes",
+    "room": {
+     "unit": "days",
+     "min": 1,
+     "max": 1,
+     "until_ripe": false
+    },
+    "fridge": {
+     "unit": "weeks",
+     "min": 1,
+     "max": 1,
+     "until_ripe": false
+    }
+   }
+  },
+  "strawberry": {
+   "label": "Strawberry",
+   "nutrition": {
+    "usda_description": "Strawberries, raw",
+    "kcal": 32.0,
+    "fiber_g": 2.0,
+    "sugar_g": 4.9,
+    "vitamins": []
+   },
+   "storage": {
+    "foodkeeper_item": "Strawberries",
+    "room": null,
+    "fridge": {
+     "unit": "days",
+     "min": 2,
+     "max": 3,
+     "until_ripe": false
+    }
+   }
+  },
+  "pineapple": {
+   "label": "Pineapple",
+   "nutrition": {
+    "usda_description": "Pineapple, raw",
+    "kcal": 50.0,
+    "fiber_g": 1.4,
+    "sugar_g": 9.9,
+    "vitamins": []
+   },
+   "storage": {
+    "foodkeeper_item": "Pineapple",
+    "room": {
+     "unit": null,
+     "min": null,
+     "max": null,
+     "until_ripe": true,
+     "tip": "Until Ripe, then 1-2 days. Ripe is when this item is tender, fully developed and ready to eat."
+    },
+    "fridge": {
+     "unit": "days",
+     "min": 5,
+     "max": 7,
+     "until_ripe": false,
+     "tip": "Timeline for refrigerator applies to ripe fruit."
+    }
+   }
+  },
+  "watermelon": {
+   "label": "Watermelon",
+   "nutrition": {
+    "usda_description": "Watermelon, raw",
+    "kcal": 30.0,
+    "fiber_g": 0.4,
+    "sugar_g": 6.2,
+    "vitamins": []
+   },
+   "storage": {
+    "foodkeeper_item": "Watermelon",
+    "room": {
+     "unit": "days",
+     "min": 1,
+     "max": 2,
+     "until_ripe": false,
+     "tip": "Or until ripe."
+    },
+    "fridge": {
+     "unit": "days",
+     "min": 3,
+     "max": 4,
+     "until_ripe": false
+    }
+   }
+  },
+  "pomegranate": {
+   "label": "Pomegranate",
+   "nutrition": {
+    "usda_description": "Pomegranates, raw",
+    "kcal": 83.0,
+    "fiber_g": 4.0,
+    "sugar_g": 13.7,
+    "vitamins": []
+   },
+   "storage": {
+    "foodkeeper_item": "Pomegranate",
+    "room": {
+     "unit": "days",
+     "min": 2,
+     "max": 5,
+     "until_ripe": false
+    },
+    "fridge": {
+     "unit": "months",
+     "min": 1,
+     "max": 3,
+     "until_ripe": false
+    }
+   }
+  },
+  "guava": {
+   "label": "Guava",
+   "nutrition": {
+    "usda_description": "Guavas, common, raw",
+    "kcal": 68.0,
+    "fiber_g": 5.4,
+    "sugar_g": 8.9,
+    "vitamins": []
+   },
+   "storage": {
+    "foodkeeper_item": "Guava",
+    "room": {
+     "unit": null,
+     "min": null,
+     "max": null,
+     "until_ripe": true,
+     "tip": "Ripe is when this item is tender, fully developed and ready to eat. Note, these spoil quickly."
+    },
+    "fridge": {
+     "unit": "days",
+     "min": 2,
+     "max": 4,
+     "until_ripe": false,
+     "tip": "Timeline for refrigerator applies to ripe fruit."
+    }
+   }
+  },
+  "papaya": {
+   "label": "Papaya",
+   "nutrition": {
+    "usda_description": "Papayas, raw",
+    "kcal": 43.0,
+    "fiber_g": 1.7,
+    "sugar_g": 7.8,
+    "vitamins": []
+   },
+   "storage": {
+    "foodkeeper_item": "Papaya, mango, feijoa, passionfruit, casaha melon",
+    "room": {
+     "unit": "days",
+     "min": 3,
+     "max": 5,
+     "until_ripe": false
+    },
+    "fridge": {
+     "unit": "weeks",
+     "min": 1,
+     "max": 1,
+     "until_ripe": false
+    }
+   }
+  },
+  "avocado": {
+   "label": "Avocado",
+   "nutrition": {
+    "usda_description": "Avocados, raw",
+    "kcal": 160.0,
+    "fiber_g": 6.7,
+    "sugar_g": 0.7,
+    "vitamins": []
+   },
+   "storage": {
+    "foodkeeper_item": "Avocados",
+    "room": {
+     "unit": null,
+     "min": null,
+     "max": null,
+     "until_ripe": true,
+     "tip": "Ripe is when this item is tender, fully developed and ready to eat."
+    },
+    "fridge": {
+     "unit": "days",
+     "min": 3,
+     "max": 4,
+     "until_ripe": false,
+     "tip": "Timeline for refrigerator applies to ripe fruit."
+    }
+   }
+  }
+ }
+}

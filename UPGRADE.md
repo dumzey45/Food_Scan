@@ -19,3 +19,9 @@
 
 ## Limits
 Only visible fresh/rotten appearance is predicted. No nutrition, food-safety, chemical/pesticide or internal-quality claims. Detection and ripeness are not implemented yet (need labelled data).
+
+## Nutrition + storage upgrade
+- **Data:** `shared/fruit-data.json` (12 fruits), copied to `web/data/` and `frontend/data/`. Built by `tools/build_fruit_data.py` from public sources, nothing typed by hand: nutrition = USDA FoodData Central SR Legacy via tempo-food-db (CC BY 4.0, USDA data public domain), per 100 g raw edible portion; storage = USDA FSIS FoodKeeper (CC0). Attribution is shown in the UI.
+- **Vitamins:** not available in the two sources I could reach, so the UI says "not included" until you run `python tools/build_fruit_data.py ... --sr-legacy-zip FoodData_Central_sr_legacy_food_csv_2018-04.zip` (official USDA download), then copy the JSON to `web/data/` and `frontend/data/`. That path was only tested on synthetic CSVs.
+- **UI:** web `components/Insights.tsx`, Expo `components/FruitInsights.tsx` (+ `FoodDetails.tsx`), shared logic `lib/insights.ts`. The fruit is auto-selected when the backend returns one, otherwise the user taps it. Ripeness is chosen by the user (the scanner does not measure it). The health score (fresh/rotten) is unchanged.
+- **Fruit-type model (optional backend feature):** train it in the notebook, host `fruit_model/`, set `FRUIT_MODEL_URL` (+ optional `FRUIT_LABELS_URL`, `FRUIT_MIN_CONF`). Without it the backend behaves as before.

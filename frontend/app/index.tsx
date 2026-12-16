@@ -1,8 +1,5 @@
 import { CameraView, useCameraPermissions } from "expo-camera";
-<<<<<<< HEAD
 import { manipulateAsync, SaveFormat } from "expo-image-manipulator";
-=======
->>>>>>> 5087ef444de9ea1eded80029844f402db92cd4fc
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -30,6 +27,7 @@ export default function HomeScreen() {
   const [prediction, setPrediction] = useState<{
     label: string;
     confidence: number;
+    fruit?: { name: string; confidence: number } | null;
   } | null>(null);
 
   const [error, setError] = useState<string | null>(null);
@@ -89,6 +87,7 @@ export default function HomeScreen() {
       setPrediction({
         label: data.label,
         confidence: data.confidence,
+        fruit: data.fruit ?? null,
       });
     } catch (err: any) {
       console.log("❌ Scan error:", err);
@@ -198,6 +197,7 @@ export default function HomeScreen() {
             <FoodDetails
               label={prediction.label}
               confidence={prediction.confidence}
+              fruit={prediction.fruit}
               onClose={() => setPrediction(null)}
             />
           )}
