@@ -34,6 +34,10 @@ const FRUIT_MODEL_URL = process.env.FRUIT_MODEL_URL || "";
 const FRUIT_LABELS_URL = process.env.FRUIT_LABELS_URL || "";
 const FRUIT_MIN_CONF = parseFloat(process.env.FRUIT_MIN_CONF || "0.6");
 const FRUIT_CFG = { input: "raw", resize: "center_crop" };
+// Fruit "head" on the SAME backbone as the fresh/rotten model (v1): one forward pass gives both answers.
+// Auto-enabled when backend/fruit_head.json exists (or FRUIT_HEAD_URL is set). Only valid with MODEL_VERSION=v1 (backbone input [0,1]).
+const FRUIT_HEAD_URL = process.env.FRUIT_HEAD_URL || "";
+const FRUIT_HEAD_FILE = require("path").join(__dirname, "fruit_head.json");
 
 app.use(cors({ origin: "*", methods: ["GET", "POST"] }));
 app.use(express.json({ limit: "10mb" }));
@@ -67,6 +71,32 @@ async function loadModel() {
 }
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 
+let fruitHead = null; // {classes, K, W (1280*K, row-major), b, minConfidence, gapNode}
+async function loadFruitHead() {
+  if (MODEL_VERSION !== "v1") return;
+  let head = null;
+  if (FRUIT_HEAD_URL) head = await (await fetch(FRUIT_HEAD_URL)).json();
+  else if (require("fs").existsSync(FRUIT_HEAD_FILE)) head = JSON.parse(require("fs").readFileSync(FRUIT_HEAD_FILE, "utf8"));
+  if (!head) return;
+  const topo = await (await fetch(MODEL_URL)).json();
+  const means = topo.modelTopology.node.filter((n) => n.op === "Mean").map((n) => n.name);
+  head.gapNode = means[means.length - 1];                      // global-average-pool output = 1280-d features
+  if (head.W.length !== 1280 * head.classes.length) throw new Error("fruit head shape mismatch");
+  if (process.env.FRUIT_MIN_CONF) head.minConfidence = FRUIT_MIN_CONF;
+  fruitHead = head;
+  console.log("✅ Fruit head loaded:", head.classes.length, "classes");
+}
+function fruitFromFeatures(f) {
+  const K = fruitHead.classes.length, z = new Float64Array(K);
+  for (let k = 0; k < K; k++) z[k] = fruitHead.b[k];
+  for (let i = 0; i < 1280; i++) { const v = f[i]; if (v !== 0) for (let k = 0; k < K; k++) z[k] += v * fruitHead.W[i * K + k]; }
+  const mx = Math.max(...z); let sum = 0; const p = Array.from(z, (v) => { const e = Math.exp(v - mx); sum += e; return e; });
+  let best = 0; p.forEach((v, i) => { if (v > p[best]) best = i; });
+  const conf = p[best] / sum, name = fruitHead.classes[best];
+  if (name === "other" || conf < (fruitHead.minConfidence ?? 0.6)) return null;
+  return { name, confidence: Math.round(conf * 100) };
+}
+
 let fruitModel = null;
 let fruitClasses = [];
 async function loadFruitModel() {
@@ -78,6 +108,7 @@ async function loadFruitModel() {
 }
 
 loadModel().catch((err) => console.error("❌ Model load failed:", err));
+loadFruitHead().catch((err) => console.error("❌ Fruit head load failed (continuing without it):", err.message));
 loadFruitModel().catch((err) => console.error("❌ Fruit model load failed (continuing without it):", err.message));
 
 /* =======================
@@ -137,7 +168,8 @@ app.get("/health", (req, res) =>
     modelUrl: MODEL_URL,
     sha256: fingerprint, // compare against `sha256sum` of repo model files
     freshThreshold: FRESH_THRESHOLD,
-    fruitModelLoaded: !!fruitModel,
+    fruitModelLoaded: !!fruitModel || !!fruitHead,
+    fruitHead: !!fruitHead,
   })
 );
 
@@ -154,11 +186,18 @@ app.post("/predict", upload.single("image"), async (req, res) => {
   }
 
   try {
-    const out = model.predict(input);
-    const pRotten = (await out.data())[0]; // contract: output = P(rotten)
-    tf.dispose([input, out]);
-
-    const fruit = await predictFruit(req.file.buffer);
+    let pRotten, fruit = null;
+    if (fruitHead) {                      // one pass: features -> fresh/rotten output AND fruit head
+      const [feat, out] = model.execute(input, [fruitHead.gapNode, model.outputNodes[0]]);
+      pRotten = (await out.data())[0];    // contract: output = P(rotten)
+      fruit = fruitFromFeatures(await feat.data());
+      tf.dispose([input, feat, out]);
+    } else {
+      const out = model.predict(input);
+      pRotten = (await out.data())[0];
+      tf.dispose([input, out]);
+      fruit = await predictFruit(req.file.buffer);
+    }
     const pFresh = 1 - pRotten;
     const isFresh = pFresh >= FRESH_THRESHOLD;
     res.json({

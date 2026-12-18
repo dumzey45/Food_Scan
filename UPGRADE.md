@@ -25,3 +25,13 @@ Only visible fresh/rotten appearance is predicted. No nutrition, food-safety, ch
 - **Vitamins:** not available in the two sources I could reach, so the UI says "not included" until you run `python tools/build_fruit_data.py ... --sr-legacy-zip FoodData_Central_sr_legacy_food_csv_2018-04.zip` (official USDA download), then copy the JSON to `web/data/` and `frontend/data/`. That path was only tested on synthetic CSVs.
 - **UI:** web `components/Insights.tsx`, Expo `components/FruitInsights.tsx` (+ `FoodDetails.tsx`), shared logic `lib/insights.ts`. The fruit is auto-selected when the backend returns one, otherwise the user taps it. Ripeness is chosen by the user (the scanner does not measure it). The health score (fresh/rotten) is unchanged.
 - **Fruit-type model (optional backend feature):** train it in the notebook, host `fruit_model/`, set `FRUIT_MODEL_URL` (+ optional `FRUIT_LABELS_URL`, `FRUIT_MIN_CONF`). Without it the backend behaves as before.
+
+## Automatic fruit identification (latest)
+- The apps no longer ask the user to pick the fruit. The backend returns `fruit` {name, confidence}; the apps show nutrition + storage for that fruit, or "Fruit not recognised". Ripeness is still a user toggle (no ripeness model exists).
+- **Fruit head** (`backend/fruit_head.json`, auto-loaded): a linear classifier on the *same* frozen features as the fresh/rotten model (one forward pass, ~0.2 MB, nothing extra to deploy). 12 fruits + "other". Trained on Fruits-360 (CC BY-SA 4.0 - credit Muresan & Oltean; check share-alike before publishing) with random-background/lighting/decay augmentation. Scripts: `tools/fruit_head/` (needs the Fruits-360 images and a node + python environment).
+- **Measured results (interim model, min confidence 0.7):**
+  - Fruits-360 held-out test, plain studio photos: 86.8% of supported fruits identified correctly, 0.3% wrong fruit.
+  - Same images on random backgrounds/lighting: 71% right, 2% wrong.
+  - **Your 66 real photos through the live server (my own fruit labels):** 12 of 38 supported-fruit photos identified (32%), 0 wrong fruit, 26 "not recognised"; 1 of 28 non-supported produce photos wrongly given a fruit.
+  - Real-world weakness: rotten/cut fruit (banana, avocado, watermelon, pineapple) mostly lands in "other". Fruits-360 has no rotten or cut fruit, and adding ~33 of your photos to training barely helped (tested 2-fold).
+- **To fix properly:** train the fruit classifier in the Colab notebook (fine-tunes the backbone on real photos: AgriFreshNET + Sultana, CC BY 4.0), then set `FRUIT_MODEL_URL` (a separate model takes over from the head) - or add real photos of rotten/cut fruit to this head.
